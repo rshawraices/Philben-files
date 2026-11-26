@@ -20,14 +20,19 @@
 #margins between multiple plots: https://stackoverflow.com/questions/15556068/removing-all-the-space-between-two-ggplots-combined-with-grid-arrange
 #having multi-lined axis titles with subscripts/superscripts: https://stackoverflow.com/questions/13223846/ggplot2-two-line-label-with-expression
 #making a high resolution tiff image: https://stackoverflow.com/questions/38907514/save-a-high-resolution-image
+#extrafont package (because I was getting a font error when exporting to .eps): https://github.com/fbertran/extrafont
 
 #---------------------------------------------------------------------------------------------------------
 install.packages("ggplot2","tidyverse")
 install.packages("lemon")
+install.packages("extrafont")
 library(ggplot2)
 library(tidyverse)
 library(gridExtra) #for having multiple plots in one object
 library(lemon)     #for working with plot tickmarks
+library(extrafont) #for allowing font export to .eps and .pdf work correctly
+font_import()
+fonts()            #gives list of font options
 
 fig1data <- read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt",
                        header=T)
