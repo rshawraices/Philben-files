@@ -29,7 +29,21 @@ library(tidyverse)
 library(gridExtra) #for having multiple plots in one object
 library(lemon)     #for working with plot tickmarks
 
-fig1data <- read.delim("C:/Users/rache/Downloads/work stuff/research/Philben/bioavail_fig1_revisions.txt")
+fig1data <- read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt",
+                       header=T)
+
+#adding core labels into the dataframe
+
+fig1data$Core<- NA
+fig1data$Core[1:9]<-"1"
+fig1data$Core[10:20]<-"2"
+fig1data$Core[21:24]<-"3"
+fig1data$Core[27:30]<-"3"
+fig1data$Core[25:26]<-"4"
+fig1data$Core[31:39]<-"4"
+fig1data$Core[40:51]<-"5"
+fig1data$Core[52:60]<-"6"
+
 fig1data$Core <- as.factor(fig1data$Core) #make core into factor so that the symbols work later
 
 #is.factor(fig1data$Core)
@@ -38,7 +52,7 @@ View(fig1data)
 #---------------------------------------------------------------------------------------------------------
 ##Aerobic CO2##
 fig1a <- ggplot(data=fig1data,
-                aes(x=Aerobic.CO2,y=Depth,colour = Microtopography, shape=Core))+
+                aes(x=AerCO2,y=Depth,colour = Microtopography, shape=Core))+
          geom_point(size=3)+
          labs(x=(expression(atop("Aerobic CO"[2]~ " Production", paste("(μmol gdw"^-1~" day"^-1~")")))),
          y=("Depth (m)"),
@@ -48,7 +62,7 @@ fig1a <- ggplot(data=fig1data,
                             position = "top", breaks=seq(0,450,75), limits=c(0,450),expand=c(0,0)) +
          scale_y_continuous(sec.axis=dup_axis(name=NULL, labels = NULL),  #putting tick marks on opp side w/o labels
                             breaks=seq(0.5,3,.5),limits=c(0,3), expand=c(0,0))+
-         coord_trans(y = "reverse")+
+         coord_transform(y = "reverse")+
          guides(color = guide_legend(override.aes = list(size = 5)))+
          theme(panel.background = element_rect(fill = NA),
                panel.grid.major = element_line(colour = NA),
@@ -72,7 +86,7 @@ fig1a
 #---------------------------------------------------------------------------------------------------------
 ##Anaerobic CO2 ##
 fig1b <- ggplot(data=fig1data,
-                aes(x=Anaerobic.CO2,y=Depth,colour = Microtopography, shape=Core))+
+                aes(x=AnaCO2,y=Depth,colour = Microtopography, shape=Core))+
   geom_point(size=3)+
   labs(x=expression(atop("Anaerobic CO"[2]~ " Production", paste("(μmol gdw"^-1~" day"^-1~")"))),
   y=NULL,
@@ -82,7 +96,7 @@ fig1b <- ggplot(data=fig1data,
                      position = "top", breaks=seq(0,3.5,0.5), limits=c(0,3.5),expand=c(0,0)) +
   scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
                      breaks=seq(0.5,3,.5),limits=c(0,3), expand=c(0,0))+
-  coord_trans(y = "reverse")+
+  coord_transform(y = "reverse")+
   guides(color = guide_legend(override.aes = list(size = 5)))+
   theme(panel.background = element_rect(fill = NA),
         panel.grid.major = element_line(colour = NA),
@@ -118,7 +132,7 @@ fig1c <- ggplot(data=fig1data,
                      position = "top", breaks=seq(0,800,200), limits=c(0,800), expand=c(0,0)) +
   scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
                      breaks=seq(.5,3,.5),limits=c(0,3), expand=c(0,0))+
-  coord_trans(y = "reverse")+
+  coord_transform(y = "reverse")+
   guides(shape = guide_legend(order=1),
          color = guide_legend(override.aes = list(size = 3)) #makes the symbols larger
          )+
@@ -148,12 +162,12 @@ fig1c
 
 fig1 <- grid.arrange(fig1a, fig1b, fig1c, ncol=3)
 
-ggsave("fig1.pdf", plot=fig1,
-       path= "C:/Users/rache/Downloads/work stuff/research/Philben",
+ggsave("fig1.eps", plot=fig1,
+       path= "C:/Users/rache/Downloads/work/Philben",
        units="in",
        width=12.5,
        height=5.5,
-       device="pdf", #made it more high resolution
+       device="eps", #made it more high resolution
        dpi=600)
 
 #export with width=1100 and height = 500
