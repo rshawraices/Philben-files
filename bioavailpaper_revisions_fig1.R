@@ -31,6 +31,8 @@ library(tidyverse)
 library(gridExtra) #for having multiple plots in one object
 library(lemon)     #for working with plot tickmarks
 library(extrafont) #for allowing font export to .eps and .pdf work correctly
+library(Rttf2pt1)
+library(extrafontdb)
 font_import()
 fonts()            #gives list of font options
 
@@ -73,7 +75,7 @@ fig1a <- ggplot(data=fig1data,
                panel.grid.major = element_line(colour = NA),
                panel.grid.minor = element_line(colour = NA),
                panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-               text=element_text(family = "serif"),
+               text=element_text(family = "Times New Roman"),
                legend.position = "none", #legend.position.inside=c(.94,0.1),   ##<- hiding the legend
               # legend.background=element_rect(linewidth=.5,colour="black"),
                #legend.title = element_text(face="bold",size=12),
@@ -107,7 +109,7 @@ fig1b <- ggplot(data=fig1data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+        text=element_text(family = "Times New Roman"),
         legend.position = "none",# legend.position.inside=c(.94,0.1),    ##<- hiding the legend
         #legend.background=element_rect(linewidth=.5,colour="black"),
         #legend.title = element_text(face="bold",size=12),
@@ -145,7 +147,7 @@ fig1c <- ggplot(data=fig1data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+        text=element_text(family = "Times New Roman"),
         legend.position = "inside", legend.position.inside=c(.7,0.45),
         legend.background=element_rect(linewidth=.5,colour="black"),
         legend.title = element_text(face="bold",size=14),
