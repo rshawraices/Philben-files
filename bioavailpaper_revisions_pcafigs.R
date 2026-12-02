@@ -31,23 +31,23 @@ library(ggfortify)
 library(ggpubr)
 library(ggrepel) #to avoid overlapping labels
 
-totalPCA1<-read.delim("C:/Users/rache/Downloads/work stuff/research/Philben/pca3.20.24.txt") #this is my old PCA code
+totalPCA1<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt") #this is the Dryad published data
 View(totalPCA1)
 
 #changing column names# 
 colnames(totalPCA1)[which(names(totalPCA1) == "C.N")] <- "C:N"
-colnames(totalPCA1)[which(names(totalPCA1) == "X.CasSugars")] <- "%CSugars"
+colnames(totalPCA1)[which(names(totalPCA1) == "X.CSugars")] <- "%CSugars"
 colnames(totalPCA1)[which(names(totalPCA1) == "X.Glucose")] <- "%Glucose"
 colnames(totalPCA1)[which(names(totalPCA1) == "X.Rhamnose")] <- "%Rhamnose"
-colnames(totalPCA1)[which(names(totalPCA1) == "TotalInorganicN")] <- "TotalInorgN"
-colnames(totalPCA1)[which(names(totalPCA1) == "X..NasAA")] <- "THAA%N"
-colnames(totalPCA1)[which(names(totalPCA1) == "AADegIndex")] <- "AAIndex"
-colnames(totalPCA1)[which(names(totalPCA1) == "X..CasAA")] <- "THAA%C"
-colnames(totalPCA1)[which(names(totalPCA1) == "Mol.Hydroxyproline")] <- "%Hyp"
-colnames(totalPCA1)[which(names(totalPCA1) == "Mol.Glycine..w.o.Norvaline.")] <- "%Glycine"
-colnames(totalPCA1)[which(names(totalPCA1) == "CNormYieldHydroxyproline")] <- "HypC"
-colnames(totalPCA1)[which(names(totalPCA1) == "Anaerobic.CO2")] <- "AnaCO2"
-colnames(totalPCA1)[which(names(totalPCA1) == "Aerobic.CO2")] <- "AerCO2"
+#colnames(totalPCA1)[which(names(totalPCA1) == "TotalInorganicN")] <- "TotalInorgN"
+colnames(totalPCA1)[which(names(totalPCA1) == "THAA.N")] <- "THAA%N"
+#colnames(totalPCA1)[which(names(totalPCA1) == "AADegIndex")] <- "AAIndex"
+colnames(totalPCA1)[which(names(totalPCA1) == "THAA.C")] <- "THAA%C"
+colnames(totalPCA1)[which(names(totalPCA1) == "X.Hyp")] <- "%Hyp"
+colnames(totalPCA1)[which(names(totalPCA1) == "X.Glycine")] <- "%Glycine" #this value does not include norvaline (which isn't even one of our AAs of interest so irrelevant)
+#colnames(totalPCA1)[which(names(totalPCA1) == "CNormYieldHydroxyproline")] <- "HypC"
+#colnames(totalPCA1)[which(names(totalPCA1) == "Anaerobic.CO2")] <- "AnaCO2"
+#colnames(totalPCA1)[which(names(totalPCA1) == "Aerobic.CO2")] <- "AerCO2"
 
 
 
