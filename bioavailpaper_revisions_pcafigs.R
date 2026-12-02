@@ -49,7 +49,10 @@ colnames(totalPCA1)[which(names(totalPCA1) == "X.Glycine")] <- "%Glycine" #this 
 #colnames(totalPCA1)[which(names(totalPCA1) == "Anaerobic.CO2")] <- "AnaCO2"
 #colnames(totalPCA1)[which(names(totalPCA1) == "Aerobic.CO2")] <- "AerCO2"
 
-
+#need to get rid of non-numeric columns (and depth)
+totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Microtopography")]
+totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Depth")]
+totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Sample")]
 
 analysis<-prcomp(totalPCA1, center=TRUE, scale=TRUE) #rank has it only output the first 2 pcas
 analysis
@@ -57,24 +60,24 @@ analysis
 #biplot(analysis, xlim=c(-0.4,0.4), ylim=c(-0.4,0.4)) #for checking bare bones results
 
 
-#results from 'analysis':         
-#                      PC1         PC2
-#pH             0.27972687  0.22328745
-#C:N           -0.39997146 -0.13340020
-#TotalOrgAcids -0.04972301  0.33290129
-#TotalInorgN    0.34364558 -0.04322101
-#%CSugars      -0.25996580 -0.10271434
-#%Glucose       0.43207479  0.01108056
-#%Rhamnose      0.32307650  0.03731928
-#THAA%N        -0.05710087 -0.45518750
-#AAIndex        0.02021676  0.10154339
-#THAA%C         0.25827026 -0.31651734
-#%Hyp           0.03419910 -0.43138236
-#%Glycine       0.03870026  0.16486751
-#HypC           0.14052314 -0.49082138
-#AnaCO2        -0.27689146 -0.10546571
-#AerCO2        -0.27239403  0.14281376
-#CH4           -0.19725010 -0.06483542
+#results from 'analysis' with published Dryad data:         
+#                PC1         PC2
+#pH             0.264975429  0.16410509
+#C:N           -0.403172383 -0.13527961
+#TotalOrgAcids -0.074715620  0.31528392
+#TotalInorgN    0.332476250 -0.09853712
+#%CSugars      -0.161843949 -0.16461574
+#%Glucose       0.440978214  0.01882738
+#%Rhamnose      0.379973601  0.04933072
+#THAA%N        -0.097039792 -0.47543539
+#AAIndex        0.009863038  0.10558653
+#THAA%C         0.222912331 -0.34296779
+#%Hyp           0.022137093 -0.40762654
+#%Glycine       0.053859172  0.14428603
+#HypC           0.119362133 -0.49216697
+#AnaCO2        -0.274916826 -0.10282211
+#AerCO2        -0.292899930  0.14180890
+#CH4           -0.218792748 -0.03265782
 
 
 #making a dataframe from the prcomp results
