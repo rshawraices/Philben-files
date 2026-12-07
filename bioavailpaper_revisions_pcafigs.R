@@ -126,7 +126,27 @@ ggsave("fig2.eps", plot=fig2,
 
 #---Fig 3 scores plots ------------------------------------------------------------------------------#
 
-fig3data<-read.delim("C:/Users/rache/Downloads/work stuff/research/Philben/revfigs_fig3_5.20.2026.txt") #i took the pca scores and added microtopography, depth, and the sample IDs into this dataframe
+fig3sourcedata<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt") #i took the pca scores and added microtopography, depth, and the sample IDs into this dataframe
+
+fig3data<-data.frame(loadings)
+fig3data<-fig3data[,-which(names(fig3data)=="PC3")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC4")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC5")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC6")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC7")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC8")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC9")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC10")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC11")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC12")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC13")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC14")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC15")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC16")]
+
+View(fig3data)
+
+fig3data$mean<-mean(fig3sourcedata) ##BOOKMARK
 
 View(fig3data)
 is.character(fig3data$Depth.cat)
