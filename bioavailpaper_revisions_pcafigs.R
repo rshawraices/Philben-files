@@ -96,7 +96,7 @@ fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
   geom_segment(data = loadings, aes(x=0, y=0, xend=PC1, yend=PC2),
                arrow = arrow(length = unit(0.2, "cm")), color = "black", linewidth=0.3) +
   geom_text_repel(data = loadings, aes(x = PC1, y = PC2, label=rownames(loadings)),
-            color = "black", vjust = -0.5, family="serif", fontface="bold",
+            color = "black", vjust = -0.5, fontface="bold", #family="serif", fontface="bold",
             size=4.23333, direction="both", 
             nudge_x=c(0,0,0,0,0,0,0,0,-0.05,0,0,0.07,0,0,0,0),
             nudge_y=c(0,0,0.02,0,0.01,0,0.04,0,0.06,0,0,0.02,0,0,0.01,0.01),
@@ -107,7 +107,7 @@ fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+       # text=element_text(family = "serif"),
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
         axis.ticks.length = unit(-0.15,"cm"),
@@ -115,12 +115,12 @@ fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
 
 fig2
 
-ggsave("fig2.pdf", plot=fig2,
-       path= "C:/Users/rache/Downloads/work stuff/research/Philben",
+ggsave("fig2.eps", plot=fig2,
+       path= "C:/Users/rache/Downloads/work/Philben",
        units="in",
        width=5,
        height=5,
-       device="pdf",
+       device="eps",
        dpi=600)
 
 
