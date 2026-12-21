@@ -17,7 +17,7 @@ library(dplyr)   #for getting rid of certain columns in dataset
 #going to do a stepwise selection with the PCA dataset cuz has all the data in it
 
 
-
+#------------------------------------------------
 #making the dataframe from the published dryad data - need log GHG, no sample names and no microtopography (yes depth)
 data <- read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt",
                    header=T)
@@ -27,17 +27,14 @@ data<-data %>% mutate(data,
                       CH4.log = log(CH4, base=10)
                       )
 
-aerobSRdata<-data
-aerobSRdata$CH4<-NULL
-aerobSRdata$CH4.log<-NULL
-aerobSRdata$AnaCO2.log<-NULL
-aerobSRdata$AnaCO2<-NULL
-aerobSRdata$Sample<-NULL
-aerobSRdata$Microtopography<-NULL
-aerobSRdata$AerCO2<-NULL
+data$Sample<-NULL
+data$Microtopography<-NULL
+data$AnaCO2<-NULL
+data$AerCO2<-NULL
+data$CH4<-NULL
 
-View(aerobSRdata)
-##
+View(data)
+##-----------------------------------
 
 
 #initial model
@@ -68,18 +65,15 @@ summary(stepwise_aerCO2_2)
 
 ##log GHG ##
 
-aerobSRdata3<-read.delim("C:/Users/rache/Downloads/work stuff/research/Philben/revisions_logGHG.txt") 
-aerobSRdata3$CH4<-NULL
-aerobSRdata3$Anaerobic.CO2<-NULL
-aerobSRdata3$Aerobic.CO2<-NULL
-aerobSRdata3$Anaerobic.CO2..log.<-NULL
-aerobSRdata3$CH4..log.<-NULL
-aerobSRdata3$Sample<- NULL
+aerobSRdata3<-data 
+aerobSRdata3$CH4.log<-NULL
+aerobSRdata3$AnaCO2.log<-NULL
+
 
 View(aerobSRdata3)
 
 
-initial_model3 <- lm(Aerobic.CO2..log. ~ ., data = aerobSRdata3)
+initial_model3 <- lm(AerCO2.log ~ ., data = aerobSRdata3)
 
 initial_model3
 
