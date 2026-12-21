@@ -126,8 +126,9 @@ ggsave("fig2.eps", plot=fig2,
 
 #---Fig 3 scores plots ------------------------------------------------------------------------------#
 
-fig3sourcedata<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt") #i took the pca scores and added microtopography, depth, and the sample IDs into this dataframe
+fig3sourcedata<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt") #this is the Dryad published data
 
+#trying something below this section
 fig3data<-data.frame(loadings)
 fig3data<-fig3data[,-which(names(fig3data)=="PC3")]
 fig3data<-fig3data[,-which(names(fig3data)=="PC4")]
@@ -146,7 +147,32 @@ fig3data<-fig3data[,-which(names(fig3data)=="PC16")]
 
 View(fig3data)
 
-fig3data$mean<-mean(fig3sourcedata) ##BOOKMARK
+#trying something below this 
+
+fig3data<-data.frame(scores)
+fig3data<-fig3data[,-which(names(fig3data)=="PC3")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC4")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC5")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC6")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC7")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC8")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC9")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC10")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC11")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC12")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC13")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC14")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC15")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC16")]
+
+View(fig3data)
+
+fig3data$Sample<-fig3sourcedata$Sample
+fig3data$Depth<-fig3sourcedata$Depth
+fig3data$Microtopography<-fig3sourcedata$Microtopography
+##BOOKMARK trying to bin the depths
+fig3data$Depth.cat<-which((fig3data$Depth=c[0,1])
+
 
 View(fig3data)
 is.character(fig3data$Depth.cat)
