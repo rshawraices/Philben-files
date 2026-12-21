@@ -4,7 +4,7 @@ library(tidyverse)
 library(gridExtra) 
 library(lemon)    
 
-fig1data <- read.delim(".txt file path")    #using a .txt file of Table_S2
+fig1data <- read.delim(".txt file path")    #using a .txt file of Table_S2 (without the units)
 fig1data$Core <- as.factor(fig1data$Core)
 
 # Fig. 1a - Aerobic CO2 & Depth
