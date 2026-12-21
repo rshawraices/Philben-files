@@ -1,19 +1,32 @@
 ### Stepwise multiple regressions
 
+#first making the dataframe with log-transformed GHG data
+data <- read.delim(".txt file path",   #using a .txt file of Table_S2
+                   header=T)
+data<-data %>% mutate(data, 
+                      AerCO2.log = log(AerCO2,base=10),
+                      AnaCO2.log = log(AnaCO2,base=10),
+                      CH4.log = log(CH4, base=10)
+)
+
+data$Sample<-NULL
+data$Microtopography<-NULL
+data$AnaCO2<-NULL
+data$AerCO2<-NULL
+data$CH4<-NULL
+
+View(data)
+
 
 ### Aerobic CO2 Regression
 
 library(dplyr)
 
-aerobSRdata<-read.delim(".txt file path") #using log-transformed GHG data for this regression
-aerobSRdata$CH4<-NULL
-aerobSRdata$Anaerobic.CO2<-NULL
-aerobSRdata$Aerobic.CO2<-NULL
-aerobSRdata$Anaerobic.CO2..log.<-NULL
-aerobSRdata$CH4..log.<-NULL
-aerobSRdata$Sample<- NULL
+aerobSRdata<-data
+aerobSRdata$CH4.log<-NULL
+aerobSRdata$AnaCO2.log<-NULL
 
-initial_model <- lm(Aerobic.CO2..log. ~ ., data = aerobSRdata)
+initial_model <- lm(AerCO2.log ~ ., data = aerobSRdata)
 initial_model
 
 stepwise_aerCO2_<- step(initial_model, direction = "both")
@@ -23,16 +36,11 @@ summary(stepwise_aerCO2)
 
 ### Anaerobic CO2 Regression
 
-anaerobSRdata<-read.delim(".txt file path") #using log-transformed GHG data for this regression
-anaerobSRdata$CH4<-NULL
-anaerobSRdata$Aerobic.CO2<-NULL
-anaerobSRdata$Anaerobic.CO2<- NULL
-anaerobSRdata$CH4..log.<-NULL
-anaerobSRdata$Aerobic.CO2..log.<-NULL
-anaerobSRdata$Sample<-NULL
+anaerobSRdata<-data 
+anaerobSRdata$CH4.log<-NULL
+anaerobSRdata$AerCO2.log<-NULL
 
-
-initial_modelana <- lm(Anaerobic.CO2..log. ~ ., data = anaerobSRdata)
+initial_modelana <- lm(AnaCO2.log ~ ., data = anaerobSRdata)
 initial_modelana
 
 stepwise_anaerCO2 <- step(initial_modelana, direction = "both")
@@ -42,15 +50,12 @@ summary(stepwise_anaerCO2)
 
 ### CH4 Regression
 
-CH4SRdata<-read.delim(".txt file path") #using log-transformed GHG data for this regression
-CH4SRdata$CH4<-NULL
-CH4SRdata$Aerobic.CO2<-NULL
-CH4SRdata$Anaerobic.CO2<- NULL
-CH4SRdata$Anaerobic.CO2..log.<-NULL
-CH4SRdata$Aerobic.CO2..log.<-NULL
-CH4SRdata$Sample<-NULL
+CH4SRdata<-data
+CH4SRdata$AnaCO2.log<-NULL
+CH4SRdata$AerCO2.log<-NULL
 
-initial_modelCH4 <- lm(CH4..log. ~ ., data = CH4SRdata)
+
+initial_modelCH4 <- lm(CH4.log ~ ., data = CH4SRdata)
 initial_modelCH4
 
 stepwise_CH4 <- step(initial_modelCH4, direction = "both")
@@ -59,7 +64,7 @@ summary(stepwise_CH4)
 
 
 
-
+#-----------------------------------------------------------------------------------------------------------------
 ### ANOVAs and Tukey's post-hoc test for depth and microtopography effects on GHG
 
 library(ggplot2)
