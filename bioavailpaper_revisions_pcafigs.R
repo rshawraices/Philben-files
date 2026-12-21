@@ -30,6 +30,7 @@ library(ggplot2)
 library(ggfortify)
 library(ggpubr)
 library(ggrepel) #to avoid overlapping labels
+library(dplyr)
 
 totalPCA1<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt") #this is the Dryad published data
 View(totalPCA1)
@@ -128,27 +129,6 @@ ggsave("fig2.eps", plot=fig2,
 
 fig3sourcedata<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt") #this is the Dryad published data
 
-#trying something below this section
-fig3data<-data.frame(loadings)
-fig3data<-fig3data[,-which(names(fig3data)=="PC3")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC4")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC5")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC6")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC7")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC8")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC9")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC10")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC11")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC12")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC13")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC14")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC15")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC16")]
-
-View(fig3data)
-
-#trying something below this 
-
 fig3data<-data.frame(scores)
 fig3data<-fig3data[,-which(names(fig3data)=="PC3")]
 fig3data<-fig3data[,-which(names(fig3data)=="PC4")]
@@ -165,14 +145,21 @@ fig3data<-fig3data[,-which(names(fig3data)=="PC14")]
 fig3data<-fig3data[,-which(names(fig3data)=="PC15")]
 fig3data<-fig3data[,-which(names(fig3data)=="PC16")]
 
-View(fig3data)
-
+#adding back sample IDs, microtopography, & depths
 fig3data$Sample<-fig3sourcedata$Sample
 fig3data$Depth<-fig3sourcedata$Depth
 fig3data$Microtopography<-fig3sourcedata$Microtopography
-##BOOKMARK trying to bin the depths
-fig3data$Depth.cat<-which((fig3data$Depth=c[0,1])
 
+#binning depths into categories
+fig3data$Depth.cat<-fig3data$Depth
+fig3data<-fig3data %>% mutate(fig3data, 
+                 Depth.cat = case_when(
+                 Depth <=1 ~ "0 - 1 m",
+                 Depth >= 1.01 & Depth <=2  ~ "1.01 - 2 m",
+                 Depth >= 2.01 ~ "2.01 - 3 m"
+                 ))
+
+is.character(fig3data$Depth.cat)
 
 View(fig3data)
 is.character(fig3data$Depth.cat)
