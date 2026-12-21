@@ -31,6 +31,7 @@ library(ggfortify)
 library(ggpubr)
 library(ggrepel) #to avoid overlapping labels
 library(dplyr)
+library(gridExtra)
 
 totalPCA1<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt") #this is the Dryad published data
 View(totalPCA1)
@@ -162,10 +163,10 @@ fig3data<-fig3data %>% mutate(fig3data,
 is.character(fig3data$Depth.cat)
 
 View(fig3data)
-is.character(fig3data$Depth.cat)
+
 
 #--making option 1 for fig 3 where both variables in same fig------
-fig3op1 <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Depth.cat,shape=Microtopography))+
+fig3op1 <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Depth.cat,shape=Microtopography))+
   geom_point(size=2.5)+
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)", color="Depth")+
   scale_x_continuous(breaks=seq(-3.0,4.5,1.5), limits=c(-4.5,4.5), expand=c(0,0)) +
@@ -198,8 +199,9 @@ ggsave("fig3_option1.png", plot=fig3op1,
 
 
 #--making option 2 for fig 3 where each variable has its own plot------
+## THIS IS THE ONE USED IN THE PUBLICATION ##
 
-fig3a <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Depth.cat,shape=Depth.cat))+
+fig3a <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Depth.cat,shape=Depth.cat))+
   geom_point(size=2.5)+
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)",color="Depth", shape="Depth",
        tag = expression("a."))+
@@ -211,7 +213,7 @@ fig3a <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Depth.cat,sh
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
         axis.ticks.length = unit(-0.15,"cm"),
@@ -229,7 +231,7 @@ fig3a <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Depth.cat,sh
 fig3a
 
 
-fig3b <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Microtopography,shape=Microtopography))+
+fig3b <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Microtopography,shape=Microtopography))+
   geom_point(size=2.5)+
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)",
        tag = expression("b."))+
@@ -241,7 +243,7 @@ fig3b <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Microtopogra
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+  #      text=element_text(family = "serif"),
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
         axis.ticks.length = unit(-0.15,"cm"),
@@ -262,12 +264,12 @@ fig3b
 
 fig3combo <- grid.arrange(fig3a,fig3b,ncol=2)
 
-ggsave("fig3.pdf", plot=fig3combo,
-       path= "C:/Users/rache/Downloads/work stuff/research/Philben",
+ggsave("fig3.eps", plot=fig3combo,
+       path= "C:/Users/rache/Downloads/work/Philben",
        units="in",
        width=12.5,
        height=5,
-       device="pdf",
+       device="eps",
        dpi=600)
 
 
