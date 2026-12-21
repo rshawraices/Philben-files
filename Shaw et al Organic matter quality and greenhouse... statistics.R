@@ -1,10 +1,10 @@
 ### Stepwise multiple regressions
 
 #first making the dataframe with log-transformed GHG data
-data <- read.delim(".txt file path",   #using a .txt file of Table_S2
+data <- read.delim(".txt file path",   #using a .txt file of Table_S2 (without the units row)
                    header=T)
 data<-data %>% mutate(data, 
-                      AerCO2.log = log(AerCO2,base=10),
+                      AerCO2.log = log(AerCO2, base=10),
                       AnaCO2.log = log(AnaCO2,base=10),
                       CH4.log = log(CH4, base=10)
 )
@@ -29,7 +29,7 @@ aerobSRdata$AnaCO2.log<-NULL
 initial_model <- lm(AerCO2.log ~ ., data = aerobSRdata)
 initial_model
 
-stepwise_aerCO2_<- step(initial_model, direction = "both")
+stepwise_aerCO2<- step(initial_model, direction = "both")
 summary(stepwise_aerCO2)
 
 
@@ -53,7 +53,7 @@ summary(stepwise_anaerCO2)
 CH4SRdata<-data
 CH4SRdata$AnaCO2.log<-NULL
 CH4SRdata$AerCO2.log<-NULL
-
+CH4SRdata<-CH4SRdata %>% mutate(CH4.log = na_if(CH4.log,-Inf))
 
 initial_modelCH4 <- lm(CH4.log ~ ., data = CH4SRdata)
 initial_modelCH4
