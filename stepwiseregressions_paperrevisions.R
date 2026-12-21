@@ -16,14 +16,32 @@ library(dplyr)   #for getting rid of certain columns in dataset
 #aerobSRdata2 has depth in it, aerobSRdata3 has depth and logged GHG data
 #going to do a stepwise selection with the PCA dataset cuz has all the data in it
 
-aerobSRdata<-read.delim("C:/Users/rache/Downloads/work stuff/research/Philben/pca3.20.24.txt") #this is my old PCA code
-aerobSRdata$CH4<-NULL
-aerobSRdata$Anaerobic.CO2<-NULL
 
-aerobSRdata
+
+#making the dataframe from the published dryad data - need log GHG, no sample names and no microtopography (yes depth)
+data <- read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_11_2026.txt",
+                   header=T)
+data<-data %>% mutate(data, 
+                      AerCO2.log = log(AerCO2,base=10),
+                      AnaCO2.log = log(AnaCO2,base=10),
+                      CH4.log = log(CH4, base=10)
+                      )
+
+aerobSRdata<-data
+aerobSRdata$CH4<-NULL
+aerobSRdata$CH4.log<-NULL
+aerobSRdata$AnaCO2.log<-NULL
+aerobSRdata$AnaCO2<-NULL
+aerobSRdata$Sample<-NULL
+aerobSRdata$Microtopography<-NULL
+aerobSRdata$AerCO2<-NULL
+
+View(aerobSRdata)
+##
+
 
 #initial model
-initial_model <- lm(Aerobic.CO2 ~ ., data = aerobSRdata)
+initial_model <- lm(AerCO2.log ~ ., data = aerobSRdata)
 
 # Perform stepwise selection
 stepwise_aerCO2 <- step(initial_model, direction = "both")
