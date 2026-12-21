@@ -4,7 +4,7 @@ library(tidyverse)
 library(gridExtra) 
 library(lemon)    
 
-fig1data <- read.delim(".txt file path")
+fig1data <- read.delim(".txt file path")    #using a .txt file of Table_S2
 fig1data$Core <- as.factor(fig1data$Core)
 
 # Fig. 1a - Aerobic CO2 & Depth
@@ -26,7 +26,7 @@ fig1a <- ggplot(data=fig1data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),           #optional, doesn't work for .eps file format
         legend.position = "none",
         axis.title = element_text(size=15),
         axis.text = element_text(size=14),
@@ -56,7 +56,7 @@ fig1b <- ggplot(data=fig1data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),
         legend.position = "none",
         axis.title = element_text(size=15),
         axis.text = element_text(size=14),
@@ -94,7 +94,7 @@ fig1c <- ggplot(data=fig1data,
         legend.position = "inside", legend.position.inside=c(.7,0.45),
         legend.background=element_rect(linewidth=.5,colour="black"),
         legend.title = element_text(face="bold",size=14),
-        legend.text = element_text(size=12),
+      #  legend.text = element_text(size=12),
         legend.box.just = "right",
         axis.title = element_text(size=15),
         axis.text = element_text(size=14),
@@ -109,17 +109,17 @@ fig1c
 
 fig1 <- grid.arrange(fig1a, fig1b, fig1c, ncol=3)
 
-ggsave("fig1.pdf", plot=fig1,
+ggsave("fig1.eps", plot=fig1,
        path= "figure path",
        units="in",
        width=12.5,
        height=5.5,
-       device="pdf",
+       device="eps",
        dpi=600)
 
 
 
-
+#--------------------------------------------------------------------------------------------------------
 ### Figures 2 & 3 - PCA Plots
 
 library(factoextra)
@@ -128,23 +128,25 @@ library(ggplot2)
 library(ggfortify)
 library(ggpubr)
 library(ggrepel)
+library(dplyr)
+library(gridExtra)
 
-totalPCA1<-read.delim(".txt file path")
+totalPCA1<-read.delim(".txt file path")  #using a .txt file of Table_S2
 
 #changing column names
 colnames(totalPCA1)[which(names(totalPCA1) == "C.N")] <- "C:N"
-colnames(totalPCA1)[which(names(totalPCA1) == "X.CasSugars")] <- "%CSugars"
+colnames(totalPCA1)[which(names(totalPCA1) == "X.CSugars")] <- "%CSugars"
 colnames(totalPCA1)[which(names(totalPCA1) == "X.Glucose")] <- "%Glucose"
 colnames(totalPCA1)[which(names(totalPCA1) == "X.Rhamnose")] <- "%Rhamnose"
-colnames(totalPCA1)[which(names(totalPCA1) == "TotalInorganicN")] <- "TotalInorgN"
-colnames(totalPCA1)[which(names(totalPCA1) == "X..NasAA")] <- "THAA%N"
-colnames(totalPCA1)[which(names(totalPCA1) == "AADegIndex")] <- "AAIndex"
-colnames(totalPCA1)[which(names(totalPCA1) == "X..CasAA")] <- "THAA%C"
-colnames(totalPCA1)[which(names(totalPCA1) == "Mol.Hydroxyproline")] <- "%Hyp"
-colnames(totalPCA1)[which(names(totalPCA1) == "Mol.Glycine..w.o.Norvaline.")] <- "%Glycine"
-colnames(totalPCA1)[which(names(totalPCA1) == "CNormYieldHydroxyproline")] <- "HypC"
-colnames(totalPCA1)[which(names(totalPCA1) == "Anaerobic.CO2")] <- "AnaCO2"
-colnames(totalPCA1)[which(names(totalPCA1) == "Aerobic.CO2")] <- "AerCO2"
+colnames(totalPCA1)[which(names(totalPCA1) == "THAA.N")] <- "THAA%N"
+colnames(totalPCA1)[which(names(totalPCA1) == "THAA.C")] <- "THAA%C"
+colnames(totalPCA1)[which(names(totalPCA1) == "X.Hyp")] <- "%Hyp"
+colnames(totalPCA1)[which(names(totalPCA1) == "X.Glycine")] <- "%Glycine"
+
+#getting rid of non-numeric values (and depth)
+totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Microtopography")]
+totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Depth")]
+totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Sample")]
 
 analysis<-prcomp(totalPCA1, center=TRUE, scale=TRUE)
 analysis
@@ -164,7 +166,7 @@ fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
   geom_segment(data = loadings, aes(x=0, y=0, xend=PC1, yend=PC2),
                arrow = arrow(length = unit(0.2, "cm")), color = "black", linewidth=0.3) +
   geom_text_repel(data = loadings, aes(x = PC1, y = PC2, label=rownames(loadings)),
-                  color = "black", vjust = -0.5, family="serif", fontface="bold",
+                  color = "black", vjust = -0.5, fontface="bold", #family="serif",
                   size=4.23333, direction="both", 
                   nudge_x=c(0,0,0,0,0,0,0,0,-0.05,0,0,0.07,0,0,0,0),
                   nudge_y=c(0,0,0.02,0,0.01,0,0.04,0,0.06,0,0,0.02,0,0,0.01,0.01),
@@ -183,12 +185,12 @@ fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
 
 fig2
 
-ggsave("fig2.pdf", plot=fig2,
+ggsave("fig2.eps", plot=fig2,
        path= "figure path",
        units="in",
        width=5,
        height=5,
-       device="pdf",
+       device="eps",
        dpi=600)
 
 
@@ -196,7 +198,42 @@ ggsave("fig2.pdf", plot=fig2,
 
 # Fig. 3 - PCA scores plot
 
-fig3data<-read.delim(".txt file path")
+fig3sourcedata<-read.delim(".txt file path")  #using a .txt file of Table_S2
+
+#building the scores dataframe
+
+fig3data<-data.frame(scores) #only interested in PC1 and PC2
+fig3data<-fig3data[,-which(names(fig3data)=="PC3")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC4")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC5")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC6")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC7")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC8")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC9")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC10")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC11")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC12")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC13")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC14")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC15")]
+fig3data<-fig3data[,-which(names(fig3data)=="PC16")]
+
+#adding back sample IDs, microtopography, & depths
+fig3data$Sample<-fig3sourcedata$Sample
+fig3data$Depth<-fig3sourcedata$Depth
+fig3data$Microtopography<-fig3sourcedata$Microtopography
+
+#binning depths into categories
+fig3data$Depth.cat<-fig3data$Depth
+fig3data<-fig3data %>% mutate(fig3data, 
+                              Depth.cat = case_when(
+                                Depth <=1 ~ "0 - 1 m",
+                                Depth >= 1.01 & Depth <=2  ~ "1.01 - 2 m",
+                                Depth >= 2.01 ~ "2.01 - 3 m"
+                              ))
+
+View(fig3data)
+
 
 # Fig. 3a - Depth PCA scores
 
@@ -212,7 +249,7 @@ fig3a <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Depth.cat,sh
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+     #   text=element_text(family = "serif"),
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
         axis.ticks.length = unit(-0.15,"cm"),
@@ -241,7 +278,7 @@ fig3b <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Microtopogra
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
         axis.ticks.length = unit(-0.15,"cm"),
@@ -262,16 +299,17 @@ fig3b
 
 fig3combo <- grid.arrange(fig3a,fig3b,ncol=2)
 
-ggsave("fig3.pdf", plot=fig3combo,
+ggsave("fig3.eps", plot=fig3combo,
        path= "figure path",
        units="in",
        width=12.5,
        height=5,
-       device="pdf",
+       device="eps",
        dpi=600)
 
 
 
+#--------------------------------------------------------------------------------------------------------
 ### Figure 4 - Predicted vs. observed greenhouse gas production
 
 library(ggplot2)
@@ -423,7 +461,7 @@ ggsave("fig4.pdf", plot=fig4,
 
 
 
-
+#--------------------------------------------------------------------------------------------------------
 ### Supplemental Figure 1 - depth profiles
 
 library(ggplot2)
