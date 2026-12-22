@@ -118,9 +118,210 @@ ggsave("fig1.eps", plot=fig1,
        dpi=600)
 
 
+#--------------------------------------------------------------------------------------------------------
+### Figure 2 - depth profiles
+
+library(ggplot2)
+library(tidyverse)
+library(gridExtra)
+library(lemon)
+
+fig2data <- read.delim(".txt file path")     #using a .txt file of Table_S2
+fig2data$Core <- as.factor(fig2data$Core) #make core into factor so that the symbols work later
+
+
+# Fig. 2a - %C as sugars & depth
+
+csugars <- ggplot(data=fig2data,
+                  aes(x=X.CSugars,y=Depth,colour = Microtopography, shape=Core))+
+  geom_point(size=3)+
+  labs(x="% C as Sugars",y="Depth (m)",
+       tag=expression("a."))+
+  expand_limits(x = 0, y = 0)+
+  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     position = "top", breaks=seq(0,15,5), limits=c(0,15),expand=c(0,0)) +
+  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels = NULL),
+                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
+  coord_transform(y = "reverse")+
+  guides(color = guide_legend(override.aes = list(size = 5)))+
+  theme(panel.background = element_rect(fill = NA),
+        panel.grid.major = element_line(colour = NA),
+        panel.grid.minor = element_line(colour = NA),
+        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
+        #  text=element_text(family = "serif"),
+        legend.position = "none",
+        axis.title = element_text(size=15),
+        axis.text = element_text(size=14),
+        axis.ticks.length = unit(-0.15,"cm"),
+        plot.margin=unit(c(0.3,0.3,0.4,0.2),"cm"),
+        plot.tag.position = "topleft",
+        plot.tag = element_text(size=14))
+
+csugars
+
+# Fig. 2c - % C as AA & depth
+
+cthaa <- ggplot(data=fig2data,
+                aes(x=THAA.C,y=Depth,colour = Microtopography, shape=Core))+
+  geom_point(size=3)+
+  labs(x="% C as THAA", y="Depth (m)",
+       tag=expression("c."))+
+  expand_limits(x = 0, y = 0)+
+  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     position = "top", breaks=seq(0,15,5), limits=c(0,15),expand=c(0,0)) +
+  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
+  coord_transform(y = "reverse")+
+  guides(color = guide_legend(override.aes = list(size = 5)))+
+  theme(panel.background = element_rect(fill = NA),
+        panel.grid.major = element_line(colour = NA),
+        panel.grid.minor = element_line(colour = NA),
+        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
+        # text=element_text(family = "serif"),
+        legend.position = "none",
+        axis.title = element_text(size=15),
+        axis.text = element_text(size=14),
+        axis.ticks.length = unit(-0.15,"cm"),
+        plot.margin=unit(c(0.3,0.3,0.4,0.2),"cm"),
+        plot.tag.position = "topleft",
+        plot.tag = element_text(size=14))
+
+cthaa
+
+# Fig. 2d - % N as AA & depth
+
+nthaa <- ggplot(data=fig2data,
+                aes(x=THAA.N,y=Depth,colour = Microtopography, shape=Core))+
+  geom_point(size=3)+
+  labs(x="% N as THAA", y=NULL,
+       tag=expression("d."))+
+  expand_limits(x = 0, y = 0)+
+  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     position = "top", breaks=seq(0,70,10), limits=c(0,70),expand=c(0,0)) +
+  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
+  coord_transform(y = "reverse")+
+  guides(color = guide_legend(override.aes = list(size = 5)))+
+  theme(panel.background = element_rect(fill = NA),
+        panel.grid.major = element_line(colour = NA),
+        panel.grid.minor = element_line(colour = NA),
+        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
+        # text=element_text(family = "serif"),
+        legend.position = "none",
+        axis.title = element_text(size=15),
+        axis.text = element_text(size=14),
+        axis.ticks.length = unit(-0.15,"cm"),
+        plot.margin=unit(c(0.3,0.3,0.4,0.7),"cm"),
+        plot.tag.position = "topleft",
+        plot.tag = element_text(size=14))
+
+nthaa
+
+# Fig. 2e - C:N & depth
+
+cn <- ggplot(data=fig2data,
+             aes(x=C.N, y=Depth,colour = Microtopography, shape=Core))+
+  geom_point(size=3)+
+  labs(x="C:N", y= "Depth (m)",
+       tag=expression("e."))+
+  expand_limits(x = 0, y = 0)+
+  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     position = "top", breaks=seq(0,25,5), limits=c(0,25),expand=c(0,0)) +
+  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
+  coord_transform(y = "reverse")+
+  guides(color = guide_legend(override.aes = list(size = 5)))+
+  theme(panel.background = element_rect(fill = NA),
+        panel.grid.major = element_line(colour = NA),
+        panel.grid.minor = element_line(colour = NA),
+        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
+        # text=element_text(family = "serif"),
+        legend.position = "none",# legend.position.inside=c(.94,0.1),
+        axis.title = element_text(size=15),
+        axis.text = element_text(size=14),
+        axis.ticks.length = unit(-0.15,"cm"),
+        plot.margin=unit(c(0.3,0.4,0.4,0.7),"cm"),
+        plot.tag.position = "topleft",
+        plot.tag = element_text(size=14))
+
+cn
+
+# Fig. 2b - % Rhamnose & depth
+
+rhamnose <- ggplot(data=fig2data,
+                   aes(x=X.Rhamnose,y=Depth,colour = Microtopography, shape= Core))+
+  geom_point(size=3)+
+  labs(x="% Rhamnose", y=NULL,
+       tag=expression("b."))+
+  expand_limits(x = 0, y = 0)+
+  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     position = "top", breaks=seq(0,20,4), limits=c(0,20), expand=c(0,0)) +
+  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
+                     breaks=seq(.5,3,.5),limits=c(0,3), expand=c(0,0))+
+  coord_transform(y = "reverse")+
+  guides(shape = guide_legend(order=1),
+         color = guide_legend(override.aes = list(size = 3),nrow=3,)
+  )+
+  theme(panel.background = element_rect(fill = NA),
+        panel.grid.major = element_line(colour = NA),
+        panel.grid.minor = element_line(colour = NA),
+        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
+        #  text=element_text(family = "serif"),
+        legend.position = "inside", legend.position.inside=c(.45,0.45),
+        legend.direction = "horizontal",
+        legend.title.position = "top", 
+        legend.background=element_rect(linewidth=.5,colour="black"),
+        legend.title = element_text(face="bold",size=14, hjust=0.5),
+        legend.text = element_text(size=12),
+        legend.box.just = "center",
+        axis.title = element_text(size=15),
+        axis.text = element_text(size=14),
+        axis.ticks.length = unit(-0.15,"cm"),
+        plot.margin=unit(c(0.3,0.4,0.4,0.7),"cm"),
+        plot.tag.position = "topleft",
+        plot.tag = element_text(size=14))
+
+rhamnose
+
+#running rhamnose without the legend for the combo plot
+
+rhamnosenoleg <- rhamnose+theme(legend.position = "none")
+rhamnosenoleg
+
+#pulling the legend out of rhamnose and making it its own object
+
+g_legend<-function(a.gplot){
+  tmp <- ggplot_gtable(ggplot_build(a.gplot))
+  leg <- which(sapply(tmp$grobs, function(x) x$name) == "guide-box")
+  legend <- tmp$grobs[[leg]]
+  return(legend)}
+
+mylegend<-g_legend(rhamnose)
+
+mylegend
+
+# Fig. 2 Combined plot
+
+fig2combo <- grid.arrange(grobs=list(csugars, rhamnosenoleg, mylegend, cthaa, nthaa, cn), 
+                        layout_matrix = matrix(c(NA,1,1,2,2,3,NA,
+                                                 4,4,5,5,6,6,NA),nrow=2, byrow=T),
+                        widths=c(0.4,0.5,0.4,0.5,0.4,0.5,0.05),
+                        heights=c(1,1))
+
+fig2combo
+
+ggsave("fig2.eps", plot=fig2combo,
+       path= "figure path",
+       units="in",
+       width=12.5,
+       height=9,
+       device="eps",
+       dpi=600)
+
+
 
 #--------------------------------------------------------------------------------------------------------
-### Figures 2 & 3 - PCA Plots
+### Figures 3 & 4 - PCA Plots
 
 library(factoextra)
 library(MASS)
@@ -158,9 +359,9 @@ loadings <- as.data.frame(analysis$rotation)
 
 loadings
 
-# Fig. 2 - PCA loadings plot
+# Fig. 3 - PCA loadings plot
 
-fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
+fig3 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)")+
   scale_x_continuous(breaks=seq(-0.3,0.6,0.3), limits=c(-0.6,0.6), expand=c(0,0)) +
   scale_y_continuous(breaks=seq(-0.6,0.6,0.3), limits=c(-0.6,0.6), expand=c(0,0))+
@@ -184,9 +385,9 @@ fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
         axis.ticks.length = unit(-0.15,"cm"),
         plot.margin=unit(c(0.5,0.5,0.5,0.5),"cm"))
 
-fig2
+fig3
 
-ggsave("fig2.eps", plot=fig2,
+ggsave("fig3.eps", plot=fig3,
        path= "figure path",
        units="in",
        width=5,
@@ -197,48 +398,48 @@ ggsave("fig2.eps", plot=fig2,
 
 
 
-# Fig. 3 - PCA scores plot
+# Fig. 4 - PCA scores plot
 
-fig3sourcedata<-read.delim(".txt file path")  #using a .txt file of Table_S2
+fig4sourcedata<-read.delim(".txt file path")  #using a .txt file of Table_S2
 
 #building the scores dataframe
 
-fig3data<-data.frame(scores) #only interested in PC1 and PC2
-fig3data<-fig3data[,-which(names(fig3data)=="PC3")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC4")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC5")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC6")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC7")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC8")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC9")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC10")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC11")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC12")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC13")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC14")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC15")]
-fig3data<-fig3data[,-which(names(fig3data)=="PC16")]
+fig4data<-data.frame(scores) #only interested in PC1 and PC2
+fig4data<-fig4data[,-which(names(fig4data)=="PC3")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC4")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC5")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC6")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC7")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC8")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC9")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC10")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC11")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC12")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC13")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC14")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC15")]
+fig4data<-fig4data[,-which(names(fig4data)=="PC16")]
 
 #adding back sample IDs, microtopography, & depths
-fig3data$Sample<-fig3sourcedata$Sample
-fig3data$Depth<-fig3sourcedata$Depth
-fig3data$Microtopography<-fig3sourcedata$Microtopography
+fig4data$Sample<-fig4sourcedata$Sample
+fig4data$Depth<-fig4sourcedata$Depth
+fig4data$Microtopography<-fig4sourcedata$Microtopography
 
 #binning depths into categories
-fig3data$Depth.cat<-fig3data$Depth
-fig3data<-fig3data %>% mutate(fig3data, 
+fig4data$Depth.cat<-fig4data$Depth
+fig4data<-fig3data %>% mutate(fig4data, 
                               Depth.cat = case_when(
                                 Depth <=1 ~ "0 - 1 m",
                                 Depth >= 1.01 & Depth <=2  ~ "1.01 - 2 m",
                                 Depth >= 2.01 ~ "2.01 - 3 m"
                               ))
 
-View(fig3data)
+View(fig4data)
 
 
-# Fig. 3a - Depth PCA scores
+# Fig. 4a - Depth PCA scores
 
-fig3a <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Depth.cat,shape=Depth.cat))+
+fig4a <- ggplot(data=fig4data, aes(x=PC1, y=PC2,color=Depth.cat,shape=Depth.cat))+
   geom_point(size=2.5)+
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)",color="Depth", shape="Depth",
        tag = expression("a."))+
@@ -263,11 +464,11 @@ fig3a <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Depth.cat,shape=Depth.cat)
         plot.tag.position = "topleft",
         plot.tag = element_text(size=14))
 
-fig3a
+fig4a
 
-# Fig. 3b - Microtopography PCA scores
+# Fig. 4b - Microtopography PCA scores
 
-fig3b <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Microtopography,shape=Microtopography))+
+fig4b <- ggplot(data=fig4data, aes(x=PC1, y=PC2,color=Microtopography,shape=Microtopography))+
   geom_point(size=2.5)+
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)",
        tag = expression("b."))+
@@ -293,14 +494,14 @@ fig3b <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Microtopography,shape=Micr
         plot.tag = element_text(size=14))+
   scale_color_viridis_d(option = "viridis")
 
-fig3b
+fig4b
 
 
-# Fig. 3 combined plot
+# Fig. 4 combined plot
 
-fig3combo <- grid.arrange(fig3a,fig3b,ncol=2)
+fig4combo <- grid.arrange(fig4a,fig4b,ncol=2)
 
-ggsave("fig3.eps", plot=fig3combo,
+ggsave("fig4.eps", plot=fig4combo,
        path= "figure path",
        units="in",
        width=12.5,
@@ -311,7 +512,7 @@ ggsave("fig3.eps", plot=fig3combo,
 
 
 #--------------------------------------------------------------------------------------------------------
-### Figure 4 - Predicted vs. observed greenhouse gas production
+### Figure 5 - Predicted vs. observed greenhouse gas production
 
 library(ggplot2)
 library(tidyverse)
@@ -319,7 +520,7 @@ library(dplyr)
 library(gridExtra)
 library(cowplot)
 
-fig4data <- read.delim(".txt file path") #using a .txt file of Table_S2
+fig5data <- read.delim(".txt file path") #using a .txt file of Table_S2
 
 
 #adjusting the dataframe
@@ -327,41 +528,41 @@ fig4data <- read.delim(".txt file path") #using a .txt file of Table_S2
 #need to make the prediction columns from the regressions
     #numbers were pulled from the regressions results in the statistics script
 
-fig4data$Pred.log.AerCO2<-((fig4data$Depth*-0.1343344)+(fig4data$pH*0.1642306)+
-                             (fig4data$TotalOrgAcids*0.0423234)+(fig4data$TotalInorgN*-0.0153347)+
-                             (fig4data$X.Glucose*-0.0268663)+(fig4data$X.Glycine*-0.0135680)+
-                             (fig4data$HypC*0.0007355)+1.9191755)
+fig5data$Pred.log.AerCO2<-((fig5data$Depth*-0.1343344)+(fig5data$pH*0.1642306)+
+                             (fig5data$TotalOrgAcids*0.0423234)+(fig5data$TotalInorgN*-0.0153347)+
+                             (fig5data$X.Glucose*-0.0268663)+(fig5data$X.Glycine*-0.0135680)+
+                             (fig5data$HypC*0.0007355)+1.9191755)
 
-fig4data$Pred.log.AnaCO2<-((fig4data$Depth*-0.052054)+(fig4data$C.N*-0.024531)+
-                             (fig4data$THAA.N*0.020486)+(fig4data$THAA.C*-0.075868)+
-                             (fig4data$X.Glycine*0.011567)+0.223593)
+fig5data$Pred.log.AnaCO2<-((fig5data$Depth*-0.052054)+(fig5data$C.N*-0.024531)+
+                             (fig5data$THAA.N*0.020486)+(fig5data$THAA.C*-0.075868)+
+                             (fig5data$X.Glycine*0.011567)+0.223593)
 
-fig4data$Pred.log.CH4<-((fig4data$C.N*-0.11758)+(fig4data$TotalOrgAcids*0.10612)+
-                          (fig4data$TotalInorgN*-0.07999)+(fig4data$THAA.N*0.07096)+
-                          (fig4data$THAA.C*-0.21591)+2.86780)
+fig5data$Pred.log.CH4<-((fig5data$C.N*-0.11758)+(fig5data$TotalOrgAcids*0.10612)+
+                          (fig5data$TotalInorgN*-0.07999)+(fig5data$THAA.N*0.07096)+
+                          (fig5data$THAA.C*-0.21591)+2.86780)
 
 #need to get antilog of these values
-fig4data<-fig4data %>% mutate(fig4data, 
+fig5data<-fig5data %>% mutate(fig5data, 
                               Pred.AerCO2 = 10^Pred.log.AerCO2,
                               Pred.AnaCO2 = 10^Pred.log.AnaCO2,
                               Pred.CH4 = 10^Pred.log.CH4)
 
 #also need a reference 1:1 line - these numbers are arbitrary
-fig4data$line.1<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270,375,448,450,480)
-fig4data$line<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270,375,448,450,480)
+fig5data$line.1<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270,375,448,450,480)
+fig5data$line<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270,375,448,450,480)
 
-View(fig4data)
+View(fig5data)
 
 #calculating RMSEs for figure captions
-rmse(fig4data$AerCO2,fig4data$Pred.AerCO2)
-rmse(fig4data$AnaCO2,fig4data$Pred.AnaCO2)
-rmse(fig4data$CH4,fig4data$Pred.CH4)
+rmse(fig5data$AerCO2,fig5data$Pred.AerCO2)
+rmse(fig5data$AnaCO2,fig5data$Pred.AnaCO2)
+rmse(fig5data$CH4,fig5data$Pred.CH4)
 
 
 
-# Fig. 4a - Predicted vs. experimental aerobic CO2 
+# Fig. 5a - Predicted vs. experimental aerobic CO2 
 
-fig4a <- ggplot(data=fig4data,
+fig5a <- ggplot(data=fig5data,
                 aes(x=AerCO2,y=Pred.AerCO2,colour = Microtopography, shape = Microtopography))+
   geom_point(size=3)+
   labs(x=expression(atop("Experimental Aerobic CO"[2]~" ",paste("(μmol gdw"^-1~"day"^-1~")"))),
@@ -396,11 +597,11 @@ fig4a <- ggplot(data=fig4data,
   geom_line(aes(x=line.1, y=line),color="black")
 
 
-fig4a
+fig5a
 
-# Fig. 4b - Predicted vs. experimental anaerobic CO2
+# Fig. 5b - Predicted vs. experimental anaerobic CO2
 
-fig4b <- ggplot(data=fig4data,
+fig5b <- ggplot(data=fig5data,
                 aes(x=AnaCO2,y=Pred.AnaCO2,colour = Microtopography, shape = Microtopography))+
   geom_point(size=3)+
   labs(x=expression(atop("Experimental Anaerobic CO"[2]~ " ",paste("(μmol gdw"^-1~" day"^-1~")"))),
@@ -430,11 +631,11 @@ fig4b <- ggplot(data=fig4data,
   geom_line(aes(x=line, y=line.1),color="black")
 
 
-fig4b
+fig5b
 
-# Fig. 4c - Predicted vs. experimental CH4
+# Fig. 5c - Predicted vs. experimental CH4
 
-fig4c <- ggplot(data=fig4data,
+fig5c <- ggplot(data=fig5data,
                 aes(x=CH4,y=Pred.CH4,colour = Microtopography, shape = Microtopography))+
   geom_point(size=3)+
   labs(x=expression(atop("Experimental CH"[4]~ " ", paste("(nmol gdw"^-1~" day"^-1~")"))),
@@ -463,11 +664,11 @@ fig4c <- ggplot(data=fig4data,
             color="black", size=12, size.unit="pt")+ #family="serif"
   geom_line(aes(x=line, y=line.1),color="black")
 
-fig4c
+fig5c
 
 # make the inset plot
 
-inset.plot <- fig4c + 
+inset.plot <- fig5c + 
   labs(x=NULL, y=NULL, caption=NULL,tag=NULL) + 
   theme(legend.position = "none",
         plot.margin=unit(c(0,0,0,0),"cm"))+
@@ -476,227 +677,22 @@ inset.plot <- fig4c +
   scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
                      breaks=seq(0,80,40),limits=c(0,80), expand=c(0,0))
 
-# add inset plot to Fig. 4c
-fig4c_inset <-
+# add inset plot to Fig. 5c
+fig5c_inset <-
   ggdraw() +
-  draw_plot(fig4c) +
+  draw_plot(fig5c) +
   draw_plot(inset.plot, x = 0.25, y = .61, width = .36, height = .26)
 
-fig4c_inset
+fig5c_inset
 
-# Fig. 4 combined plot
+# Fig. 5 combined plot
 
-fig4 <- grid.arrange(fig4a, fig4b, fig4c_inset, ncol=3)
+fig5 <- grid.arrange(fig5a, fig5b, fig5c_inset, ncol=3)
 
-ggsave("fig4.eps", plot=fig4,
+ggsave("fig5.eps", plot=fig5,
        path= "figure path",
        units="in",
        width=12,
        height=5,
        device="eps",
        dpi=600)
-
-
-
-
-
-#--------------------------------------------------------------------------------------------------------
-### Supplemental Figure 1 - depth profiles
-
-library(ggplot2)
-library(tidyverse)
-library(gridExtra)
-library(lemon)
-
-suppfigdata <- read.delim(".txt file path")     #using a .txt file of Table_S2
-suppfigdata$Core <- as.factor(suppfigdata$Core) #make core into factor so that the symbols work later
-
-
-# Supp. Fig. 1a - %C as sugars & depth
-
-csugars <- ggplot(data=suppfigdata,
-                  aes(x=X.CSugars,y=Depth,colour = Microtopography, shape=Core))+
-  geom_point(size=3)+
-  labs(x="% C as Sugars",y="Depth (m)",
-       tag=expression("a."))+
-  expand_limits(x = 0, y = 0)+
-  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     position = "top", breaks=seq(0,15,5), limits=c(0,15),expand=c(0,0)) +
-  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels = NULL),
-                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
-  coord_transform(y = "reverse")+
-  guides(color = guide_legend(override.aes = list(size = 5)))+
-  theme(panel.background = element_rect(fill = NA),
-        panel.grid.major = element_line(colour = NA),
-        panel.grid.minor = element_line(colour = NA),
-        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-      #  text=element_text(family = "serif"),
-        legend.position = "none",
-        axis.title = element_text(size=15),
-        axis.text = element_text(size=14),
-        axis.ticks.length = unit(-0.15,"cm"),
-        plot.margin=unit(c(0.3,0.3,0.4,0.2),"cm"),
-        plot.tag.position = "topleft",
-        plot.tag = element_text(size=14))
-
-csugars
-
-# Supp. Fig. 1b - % C as AA & depth
-
-cthaa <- ggplot(data=suppfigdata,
-                aes(x=THAA.C,y=Depth,colour = Microtopography, shape=Core))+
-  geom_point(size=3)+
-  labs(x="% C as THAA", y="Depth (m)",
-       tag=expression("c."))+
-  expand_limits(x = 0, y = 0)+
-  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     position = "top", breaks=seq(0,15,5), limits=c(0,15),expand=c(0,0)) +
-  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
-  coord_transform(y = "reverse")+
-  guides(color = guide_legend(override.aes = list(size = 5)))+
-  theme(panel.background = element_rect(fill = NA),
-        panel.grid.major = element_line(colour = NA),
-        panel.grid.minor = element_line(colour = NA),
-        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-       # text=element_text(family = "serif"),
-        legend.position = "none",
-        axis.title = element_text(size=15),
-        axis.text = element_text(size=14),
-        axis.ticks.length = unit(-0.15,"cm"),
-        plot.margin=unit(c(0.3,0.3,0.4,0.2),"cm"),
-        plot.tag.position = "topleft",
-        plot.tag = element_text(size=14))
-
-cthaa
-
-# Supp. Fig. 1c - % N as AA & depth
-
-nthaa <- ggplot(data=suppfigdata,
-                aes(x=THAA.N,y=Depth,colour = Microtopography, shape=Core))+
-  geom_point(size=3)+
-  labs(x="% N as THAA", y=NULL,
-       tag=expression("d."))+
-  expand_limits(x = 0, y = 0)+
-  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     position = "top", breaks=seq(0,70,10), limits=c(0,70),expand=c(0,0)) +
-  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
-  coord_transform(y = "reverse")+
-  guides(color = guide_legend(override.aes = list(size = 5)))+
-  theme(panel.background = element_rect(fill = NA),
-        panel.grid.major = element_line(colour = NA),
-        panel.grid.minor = element_line(colour = NA),
-        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-       # text=element_text(family = "serif"),
-        legend.position = "none",
-        axis.title = element_text(size=15),
-        axis.text = element_text(size=14),
-        axis.ticks.length = unit(-0.15,"cm"),
-        plot.margin=unit(c(0.3,0.3,0.4,0.7),"cm"),
-        plot.tag.position = "topleft",
-        plot.tag = element_text(size=14))
-
-nthaa
-
-# Supp. Fig. 1d - C:N & depth
-
-cn <- ggplot(data=suppfigdata,
-             aes(x=C.N, y=Depth,colour = Microtopography, shape=Core))+
-  geom_point(size=3)+
-  labs(x="C:N", y= "Depth (m)",
-       tag=expression("e."))+
-  expand_limits(x = 0, y = 0)+
-  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     position = "top", breaks=seq(0,25,5), limits=c(0,25),expand=c(0,0)) +
-  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     breaks=seq(0.5,3,0.5),limits=c(0,3), expand=c(0,0))+
-  coord_transform(y = "reverse")+
-  guides(color = guide_legend(override.aes = list(size = 5)))+
-  theme(panel.background = element_rect(fill = NA),
-        panel.grid.major = element_line(colour = NA),
-        panel.grid.minor = element_line(colour = NA),
-        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-       # text=element_text(family = "serif"),
-        legend.position = "none",# legend.position.inside=c(.94,0.1),
-        axis.title = element_text(size=15),
-        axis.text = element_text(size=14),
-        axis.ticks.length = unit(-0.15,"cm"),
-        plot.margin=unit(c(0.3,0.4,0.4,0.7),"cm"),
-        plot.tag.position = "topleft",
-        plot.tag = element_text(size=14))
-
-cn
-
-# Supp. Fig. 1e - % Rhamnose & depth
-
-rhamnose <- ggplot(data=suppfigdata,
-                   aes(x=X.Rhamnose,y=Depth,colour = Microtopography, shape= Core))+
-  geom_point(size=3)+
-  labs(x="% Rhamnose", y=NULL,
-       tag=expression("b."))+
-  expand_limits(x = 0, y = 0)+
-  scale_x_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     position = "top", breaks=seq(0,20,4), limits=c(0,20), expand=c(0,0)) +
-  scale_y_continuous(sec.axis=dup_axis(name=NULL, labels=NULL),
-                     breaks=seq(.5,3,.5),limits=c(0,3), expand=c(0,0))+
-  coord_transform(y = "reverse")+
-  guides(shape = guide_legend(order=1),
-         color = guide_legend(override.aes = list(size = 3),nrow=3,)
-  )+
-  theme(panel.background = element_rect(fill = NA),
-        panel.grid.major = element_line(colour = NA),
-        panel.grid.minor = element_line(colour = NA),
-        panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-      #  text=element_text(family = "serif"),
-        legend.position = "inside", legend.position.inside=c(.45,0.45),
-        legend.direction = "horizontal",
-        legend.title.position = "top", 
-        legend.background=element_rect(linewidth=.5,colour="black"),
-        legend.title = element_text(face="bold",size=14, hjust=0.5),
-        legend.text = element_text(size=12),
-        legend.box.just = "center",
-        axis.title = element_text(size=15),
-        axis.text = element_text(size=14),
-        axis.ticks.length = unit(-0.15,"cm"),
-        plot.margin=unit(c(0.3,0.4,0.4,0.7),"cm"),
-        plot.tag.position = "topleft",
-        plot.tag = element_text(size=14))
-
-rhamnose
-
-#running rhamnose without the legend for the combo plot
-
-rhamnosenoleg <- rhamnose+theme(legend.position = "none")
-rhamnosenoleg
-
-#pulling the legend out of rhamnose and making it its own object
-
-g_legend<-function(a.gplot){
-  tmp <- ggplot_gtable(ggplot_build(a.gplot))
-  leg <- which(sapply(tmp$grobs, function(x) x$name) == "guide-box")
-  legend <- tmp$grobs[[leg]]
-  return(legend)}
-
-mylegend<-g_legend(rhamnose)
-
-mylegend
-
-# Supp. Fig. 1 Combined plot
-
-suppfig <- grid.arrange(grobs=list(csugars, rhamnosenoleg, mylegend, cthaa, nthaa, cn), 
-                        layout_matrix = matrix(c(NA,1,1,2,2,3,NA,
-                                                  4,4,5,5,6,6,NA),nrow=2, byrow=T),
-                        widths=c(0.4,0.5,0.4,0.5,0.4,0.5,0.05),
-                        heights=c(1,1))
-
-suppfig
-
-ggsave("suppfig.eps", plot=suppfig,
-       path= "figure path",
-       units="in",
-       width=12.5,
-       height=9,
-       device="eps",
-       dpi=600)
-
