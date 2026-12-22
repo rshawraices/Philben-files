@@ -10,6 +10,7 @@ data<-data %>% mutate(data,
 )
 
 data$Sample<-NULL
+data$Core<-NULL
 data$Microtopography<-NULL
 data$AnaCO2<-NULL
 data$AerCO2<-NULL
