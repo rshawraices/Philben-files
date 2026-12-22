@@ -231,6 +231,7 @@ fig4c_inset <-
 
 fig4c_inset
 
+
 #---------------------------------------------------------------------------------------------------------
 #all together
 fig4 <- grid.arrange(fig4a, fig4b, fig4c_inset, ncol=3)
