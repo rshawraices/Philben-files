@@ -18,6 +18,7 @@ library(tidyverse)
 library(dplyr)
 library(gridExtra)  #for having multiple plots in one object
 library(cowplot)    #for making inset plot
+library(Metrics)    #for calculating RMSEs
 
 fig4data <- read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_12_2026.txt")
 View(fig4data)
@@ -89,6 +90,11 @@ fig4data$line.1<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270
 fig4data$line<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270,375,448,450,480)
   
 View(fig4data)
+
+#calculating RMSEs for figure captions
+rmse(fig4data$AerCO2,fig4data$Pred.AerCO2)
+rmse(fig4data$AnaCO2,fig4data$Pred.AnaCO2)
+rmse(fig4data$CH4,fig4data$Pred.CH4)
                                
 #---------------------------------------------------------------------------------------------------------
 ##Aerobic CO2##
@@ -124,7 +130,7 @@ fig4a <- ggplot(data=fig4data,
         plot.tag.position = "topleft",
         plot.tag = element_text(size=14))+
   geom_text(x=330,y=80,
-            label=expression(atop("R"^2~"=0.66",paste("RMSE=47.83"))), 
+            label=expression(atop("R"^2~"=0.61",paste("RMSE=49.56"))), #using the adjusted R^2
             color="black", size=12, size.unit="pt")+ #family="serif"
  geom_line(aes(x=line.1, y=line),color="black") #adds the line
   
@@ -165,7 +171,7 @@ fig4b <- ggplot(data=fig4data,
      #   plot.caption.position = "plot",                                ##this is the units line
       #  plot.caption = element_text(hjust = 0.6, size=14))+ 
   geom_text(x=2.0,y=0.45,
-            label=expression(atop("R"^2~"=0.39",paste("RMSE=0.26"))), 
+            label=expression(atop("R"^2~"=0.27",paste("RMSE=0.39"))), 
             color="black", size=12, size.unit="pt")+ #family="serif"
   geom_line(aes(x=line, y=line.1),color="black")
 
@@ -207,7 +213,7 @@ fig4c <- ggplot(data=fig4data,
       #  plot.caption.position = "plot",                                ##this is the units line
        # plot.caption = element_text(hjust = 0.62, size=14))+ 
   geom_text(x=375,y=140,
-            label=expression(atop("R"^2~"=0.49",paste("RMSE=98.72"))), 
+            label=expression(atop("R"^2~"=0.41",paste("RMSE=106.28"))), 
             color="black", size=12, size.unit="pt")+ #family="serif"
   geom_line(aes(x=line, y=line.1),color="black")
 
