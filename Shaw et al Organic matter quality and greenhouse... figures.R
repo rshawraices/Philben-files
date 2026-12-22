@@ -318,12 +318,44 @@ library(dplyr)
 library(gridExtra)
 library(cowplot)
 
-fig4data <- read.delim(".txt file path")
+fig4data <- read.delim(".txt file path") #using a .txt file of Table_S2
+
+
+#adjusting the dataframe
+
+#need to make the prediction columns from the regressions
+    #numbers were pulled from the regressions results in the statistics script
+
+fig4data$Pred.log.AerCO2<-((fig4data$Depth*-0.1343344)+(fig4data$pH*0.1642306)+
+                             (fig4data$TotalOrgAcids*0.0423234)+(fig4data$TotalInorgN*-0.0153347)+
+                             (fig4data$X.Glucose*-0.0268663)+(fig4data$X.Glycine*-0.0135680)+
+                             (fig4data$HypC*0.0007355)+1.9191755)
+
+fig4data$Pred.log.AnaCO2<-((fig4data$Depth*-0.052054)+(fig4data$C.N*-0.024531)+
+                             (fig4data$THAA.N*0.020486)+(fig4data$THAA.C*-0.075868)+
+                             (fig4data$X.Glycine*0.011567)+0.223593)
+
+fig4data$Pred.log.CH4<-((fig4data$C.N*-0.11758)+(fig4data$TotalOrgAcids*0.10612)+
+                          (fig4data$TotalInorgN*-0.07999)+(fig4data$THAA.N*0.07096)+
+                          (fig4data$THAA.C*-0.21591)+2.86780)
+
+#need to get antilog of these values
+fig4data<-fig4data %>% mutate(fig4data, 
+                              Pred.AerCO2 = 10^Pred.log.AerCO2,
+                              Pred.AnaCO2 = 10^Pred.log.AnaCO2,
+                              Pred.CH4 = 10^Pred.log.CH4)
+
+#also need a reference 1:1 line - these numbers are arbitrary
+fig4data$line.1<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270,375,448,450,480)
+fig4data$line<-c(0,0.25,0.5,1,1.25,1.5,2,2.1,2.35,2.4,2.45,2.5,140,260,265,270,375,448,450,480)
+
+View(fig4data)
+
 
 # Fig. 4a - Predicted vs. experimental aerobic CO2 
 
 fig4a <- ggplot(data=fig4data,
-                aes(x=Exp..Aerob.CO2,y=Pred..Aerob.CO2,colour = Microtopography, shape = Microtopography))+
+                aes(x=AerCO2,y=Pred.AerCO2,colour = Microtopography, shape = Microtopography))+
   geom_point(size=3)+
   labs(x=expression(atop("Experimental Aerobic CO"[2]~" ",paste("(μmol gdw"^-1~"day"^-1~")"))),
        y=expression(atop("Predicted Aerobic CO"[2]~ " ", paste("(μmol gdw"^-1~" day"^-1~")"))),
@@ -339,7 +371,7 @@ fig4a <- ggplot(data=fig4data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+       # text=element_text(family = "serif"),
         legend.position = "inside", legend.position.inside=c(.28,0.813),
         legend.background=element_rect(linewidth=.5,colour="black"),
         legend.title = element_text(face="bold",size=11.5),
@@ -353,7 +385,7 @@ fig4a <- ggplot(data=fig4data,
         plot.tag = element_text(size=14))+
   geom_text(x=330,y=80,
             label=expression(atop("R"^2~"=0.66",paste("RMSE=47.83"))), 
-            color="black", family="serif", size=12, size.unit="pt")+
+            color="black", size=12, size.unit="pt")+ #family="serif"
   geom_line(aes(x=line.1, y=line),color="black")
 
 
@@ -362,7 +394,7 @@ fig4a
 # Fig. 4b - Predicted vs. experimental anaerobic CO2
 
 fig4b <- ggplot(data=fig4data,
-                aes(x=Exp..Anaerob.CO2,y=Pred..Anaerob.CO2,colour = Microtopography, shape = Microtopography))+
+                aes(x=AnaCO2,y=Pred.AnaCO2,colour = Microtopography, shape = Microtopography))+
   geom_point(size=3)+
   labs(x=expression(atop("Experimental Anaerobic CO"[2]~ " ",paste("(μmol gdw"^-1~" day"^-1~")"))),
        y=expression(atop("Predicted Anaerobic CO" [2]~ " ", paste("(μmol gdw"^-1~" day"^-1~")"))),
@@ -377,7 +409,7 @@ fig4b <- ggplot(data=fig4data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),
         legend.position = "none",
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
@@ -387,7 +419,7 @@ fig4b <- ggplot(data=fig4data,
         plot.tag = element_text(size=14))+
   geom_text(x=2.0,y=0.45,
             label=expression(atop("R"^2~"=0.39",paste("RMSE=0.26"))), 
-            color="black", family="serif", size=12, size.unit="pt")+
+            color="black", size=12, size.unit="pt")+  #family="serif"
   geom_line(aes(x=line, y=line.1),color="black")
 
 
@@ -396,7 +428,7 @@ fig4b
 # Fig. 4c - Predicted vs. experimental CH4
 
 fig4c <- ggplot(data=fig4data,
-                aes(x=Exp..CH4,y=Pred..CH4,colour = Microtopography, shape = Microtopography))+
+                aes(x=CH4,y=Pred.CH4,colour = Microtopography, shape = Microtopography))+
   geom_point(size=3)+
   labs(x=expression(atop("Experimental CH"[4]~ " ", paste("(nmol gdw"^-1~" day"^-1~")"))),
        y=expression(atop("Predicted CH" [4]~ " ", paste("(nmol gdw"^-1~" day"^-1~")"))),
@@ -411,7 +443,7 @@ fig4c <- ggplot(data=fig4data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),
         legend.position= "none",
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
@@ -421,7 +453,7 @@ fig4c <- ggplot(data=fig4data,
         plot.tag = element_text(size=14))+
   geom_text(x=375,y=140,
             label=expression(atop("R"^2~"=0.49",paste("RMSE=98.72"))), 
-            color="black", family="serif", size=12, size.unit="pt")+
+            color="black", size=12, size.unit="pt")+ #family="serif"
   geom_line(aes(x=line, y=line.1),color="black")
 
 fig4c
@@ -449,12 +481,12 @@ fig4c_inset
 
 fig4 <- grid.arrange(fig4a, fig4b, fig4c_inset, ncol=3)
 
-ggsave("fig4.pdf", plot=fig4,
+ggsave("fig4.eps", plot=fig4,
        path= "figure path",
        units="in",
        width=12,
        height=5,
-       device="pdf",
+       device="eps",
        dpi=600)
 
 
