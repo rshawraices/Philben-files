@@ -10,7 +10,7 @@ fig1data$Core <- as.factor(fig1data$Core)
 # Fig. 1a - Aerobic CO2 & Depth
 
 fig1a <- ggplot(data=fig1data,
-                aes(x=Aerobic.CO2,y=Depth,colour = Microtopography, shape=Core))+
+                aes(x=AerCO2,y=Depth,colour = Microtopography, shape=Core))+
   geom_point(size=3)+
   labs(x=(expression(atop("Aerobic CO"[2]~ " Production", paste("(μmol gdw"^-1~" day"^-1~")")))),
        y=("Depth (m)"),
@@ -40,7 +40,7 @@ fig1a
 # Fig. 1b - Anaerobic CO2 & Depth
 
 fig1b <- ggplot(data=fig1data,
-                aes(x=Anaerobic.CO2,y=Depth,colour = Microtopography, shape=Core))+
+                aes(x=AnaCO2,y=Depth,colour = Microtopography, shape=Core))+
   geom_point(size=3)+
   labs(x=expression(atop("Anaerobic CO"[2]~ " Production", paste("(μmol gdw"^-1~" day"^-1~")"))),
        y=NULL,
@@ -90,11 +90,11 @@ fig1c <- ggplot(data=fig1data,
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),
         legend.position = "inside", legend.position.inside=c(.7,0.45),
         legend.background=element_rect(linewidth=.5,colour="black"),
         legend.title = element_text(face="bold",size=14),
-      #  legend.text = element_text(size=12),
+        legend.text = element_text(size=12),
         legend.box.just = "right",
         axis.title = element_text(size=15),
         axis.text = element_text(size=14),
@@ -147,6 +147,7 @@ colnames(totalPCA1)[which(names(totalPCA1) == "X.Glycine")] <- "%Glycine"
 totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Microtopography")]
 totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Depth")]
 totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Sample")]
+totalPCA1<-totalPCA1[,-which(names(totalPCA1)=="Core")]
 
 analysis<-prcomp(totalPCA1, center=TRUE, scale=TRUE)
 analysis
@@ -177,7 +178,7 @@ fig2 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
         panel.grid.major = element_line(colour = NA),
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
-        text=element_text(family = "serif"),
+      #  text=element_text(family = "serif"),
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
         axis.ticks.length = unit(-0.15,"cm"),
@@ -237,7 +238,7 @@ View(fig3data)
 
 # Fig. 3a - Depth PCA scores
 
-fig3a <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Depth.cat,shape=Depth.cat))+
+fig3a <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Depth.cat,shape=Depth.cat))+
   geom_point(size=2.5)+
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)",color="Depth", shape="Depth",
        tag = expression("a."))+
@@ -266,7 +267,7 @@ fig3a
 
 # Fig. 3b - Microtopography PCA scores
 
-fig3b <- ggplot(data=fig3data, aes(x=PC1.Scores, y=PC2.Scores,color=Microtopography,shape=Microtopography))+
+fig3b <- ggplot(data=fig3data, aes(x=PC1, y=PC2,color=Microtopography,shape=Microtopography))+
   geom_point(size=2.5)+
   labs(x="PC1 (25.3%)", y="PC2 (17.5%)",
        tag = expression("b."))+
