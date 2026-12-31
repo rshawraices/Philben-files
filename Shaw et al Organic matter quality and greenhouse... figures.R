@@ -332,7 +332,7 @@ library(ggrepel)
 library(dplyr)
 library(gridExtra)
 
-totalPCA1<-read.delim(".txt file path")  #using a .txt file of Table_S2
+totalPCA1<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_12_2026.txt")  #using a .txt file of Table_S2
 
 #changing column names
 colnames(totalPCA1)[which(names(totalPCA1) == "C.N")] <- "C:N"
@@ -388,10 +388,10 @@ fig3 <- ggplot(data = loadings, aes(x=PC1, y=PC2)) +
 fig3
 
 ggsave("fig3.eps", plot=fig3,
-       path= "figure path",
+       path= "C:/Users/rache/Downloads/work/Philben",
        units="in",
-       width=5,
-       height=5,
+       width=4.5,
+       height=4.5,
        device="eps",
        dpi=600)
 
@@ -400,7 +400,7 @@ ggsave("fig3.eps", plot=fig3,
 
 # Fig. 4 - PCA scores plot
 
-fig4sourcedata<-read.delim(".txt file path")  #using a .txt file of Table_S2
+fig4sourcedata<-read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_12_2026.txt")  #using a .txt file of Table_S2
 
 #building the scores dataframe
 
@@ -460,7 +460,7 @@ fig4a <- ggplot(data=fig4data, aes(x=PC1, y=PC2,color=Depth.cat,shape=Depth.cat)
         legend.title=element_text(size=14,face="bold", hjust=0.5),
         legend.background=element_rect(linewidth=.5,colour="black"),
         legend.box.just="center",
-        legend.position="inside", legend.position.inside = c(0.875,0.84),
+        legend.position="inside", legend.position.inside = c(0.87,0.84),
         plot.tag.position = "topleft",
         plot.tag = element_text(size=14))
 
@@ -489,7 +489,7 @@ fig4b <- ggplot(data=fig4data, aes(x=PC1, y=PC2,color=Microtopography,shape=Micr
         legend.title=element_text(size=14,face="bold", hjust=0.5),
         legend.background=element_rect(linewidth=.5,colour="black"),
         legend.box.just="center",
-        legend.position="inside", legend.position.inside = c(0.83,0.84),
+        legend.position="inside", legend.position.inside = c(0.82,0.84),
         plot.tag.position = "topleft",
         plot.tag = element_text(size=14))+
   scale_color_viridis_d(option = "viridis")
@@ -502,7 +502,7 @@ fig4b
 fig4combo <- grid.arrange(fig4a,fig4b,ncol=2)
 
 ggsave("fig4.eps", plot=fig4combo,
-       path= "figure path",
+       path= "C:/Users/rache/Downloads/work/Philben",
        units="in",
        width=12.5,
        height=5,
@@ -520,7 +520,7 @@ library(dplyr)
 library(gridExtra)
 library(cowplot)
 
-fig5data <- read.delim(".txt file path") #using a .txt file of Table_S2
+fig5data <- read.delim("C:/Users/rache/Downloads/work/Philben/philben_figs_12_2026.txt") #using a .txt file of Table_S2
 
 
 #adjusting the dataframe
@@ -558,6 +558,13 @@ rmse(fig5data$AerCO2,fig5data$Pred.AerCO2)
 rmse(fig5data$AnaCO2,fig5data$Pred.AnaCO2)
 rmse(fig5data$CH4,fig5data$Pred.CH4)
 
+#calculating R^2s for figure caption
+rsqaer<-lm(fig5data$Pred.AerCO2~fig5data$AerCO2,data=fig5data)
+summary(rsqaer)
+rsqana<-lm(fig5data$Pred.AnaCO2~fig5data$AnaCO2,data=fig5data)
+summary(rsqana)
+rsqch4<-lm(fig5data$Pred.CH4~fig5data$CH4,data=fig5data)
+summary(rsqch4)
 
 
 # Fig. 5a - Predicted vs. experimental aerobic CO2 
@@ -580,7 +587,7 @@ fig5a <- ggplot(data=fig5data,
         panel.grid.minor = element_line(colour = NA),
         panel.border=element_rect(colour="black",fill=NA,linewidth=1),
        # text=element_text(family = "serif"),
-        legend.position = "inside", legend.position.inside=c(.28,0.813),
+        legend.position = "inside", legend.position.inside=c(.31,0.81),
         legend.background=element_rect(linewidth=.5,colour="black"),
         legend.title = element_text(face="bold",size=11.5),
         legend.text = element_text(size=10.5),
@@ -588,11 +595,11 @@ fig5a <- ggplot(data=fig5data,
         axis.title = element_text(size=14),
         axis.text = element_text(size=12),
         axis.ticks.length = unit(-0.15,"cm"),
-        plot.margin=unit(c(1,0.3,1,0.4),"cm"),
+        plot.margin=unit(c(1,0.4,1,0.4),"cm"),
         plot.tag.position = "topleft",
         plot.tag = element_text(size=14))+
   geom_text(x=330,y=80,
-            label=expression(atop("R"^2~"=0.61",paste("RMSE=49.56"))), 
+            label=expression(atop("R"^2~"=0.66",paste("RMSE=49.56"))), 
             color="black", size=12, size.unit="pt")+ #family="serif"
   geom_line(aes(x=line.1, y=line),color="black")
 
@@ -626,7 +633,7 @@ fig5b <- ggplot(data=fig5data,
         plot.tag.position = "topleft",
         plot.tag = element_text(size=14))+
   geom_text(x=2.0,y=0.45,
-            label=expression(atop("R"^2~"=0.27",paste("RMSE=0.39"))), 
+            label=expression(atop("R"^2~"=0.36",paste("RMSE=0.39"))), 
             color="black", size=12, size.unit="pt")+  #family="serif"
   geom_line(aes(x=line, y=line.1),color="black")
 
@@ -660,7 +667,7 @@ fig5c <- ggplot(data=fig5data,
         plot.tag.position = "topleft",
         plot.tag = element_text(size=14))+
   geom_text(x=375,y=140,
-            label=expression(atop("R"^2~"=0.41",paste("RMSE=106.28"))), 
+            label=expression(atop("R"^2~"=0.42",paste("RMSE=106.28"))), 
             color="black", size=12, size.unit="pt")+ #family="serif"
   geom_line(aes(x=line, y=line.1),color="black")
 
@@ -681,7 +688,7 @@ inset.plot <- fig5c +
 fig5c_inset <-
   ggdraw() +
   draw_plot(fig5c) +
-  draw_plot(inset.plot, x = 0.25, y = .61, width = .36, height = .26)
+  draw_plot(inset.plot, x = 0.265, y = .61, width = .36, height = .26)
 
 fig5c_inset
 
@@ -690,7 +697,7 @@ fig5c_inset
 fig5 <- grid.arrange(fig5a, fig5b, fig5c_inset, ncol=3)
 
 ggsave("fig5.eps", plot=fig5,
-       path= "figure path",
+       path= "C:/Users/rache/Downloads/work/Philben",
        units="in",
        width=12,
        height=5,
